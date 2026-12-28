@@ -1,0 +1,161 @@
+/*
+ * The design's tokens, from the Figma file's "Design System" page, laid over the RSK kit's.
+ * #201F24 ink · #696868 grey · #B3B3B3 quiet grey · #98908B field lines · #F2F2F2 hairlines · #F8F4F0 beige page
+ * The fourteen theme colours are what budgets and pots choose from.
+ */
+:root,
+.light {
+  --ink: #201f24;
+  --ink-soft: #696868;
+  --quiet: #b3b3b3;
+  --beige: #f8f4f0;
+  --gain: #277c78;
+
+  --canvas: #f8f4f0;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f8f4f0;
+  --overlay: rgb(0 0 0 / 0.5);
+
+  --fg: #201f24;
+  --fg-muted: #696868;
+  --border: #f2f2f2;
+  --border-strong: #98908b;
+  --border-subtle: #f2f2f2;
+  --hover: #f8f4f0;
+
+  --danger: #c94736;
+  --accent: #201f24;
+  --accent-fg: #ffffff;
+  --accent-hover: #696868;
+  --ring: #201f24;
+  --ink-thickness: 0px;
+  --shadow-menu: 0 0.25rem 1.5rem rgb(0 0 0 / 0.25);
+}
+
+@theme inline {
+  --color-white: #ffffff;
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-quiet: var(--quiet);
+  --color-beige: var(--beige);
+  --color-gain: var(--gain);
+  --shadow-menu: var(--shadow-menu);
+}
+
+@theme static {
+  --color-theme-green: #277c78;
+  --color-theme-yellow: #f2cdac;
+  --color-theme-cyan: #82c9d7;
+  --color-theme-navy: #626070;
+  --color-theme-red: #c94736;
+  --color-theme-purple: #826cb0;
+  --color-theme-turquoise: #597c7c;
+  --color-theme-brown: #93674f;
+  --color-theme-magenta: #934f6f;
+  --color-theme-blue: #3f82b2;
+  --color-theme-navy-grey: #97a0ac;
+  --color-theme-army: #7f9161;
+  --color-theme-gold: #cab361;
+  --color-theme-orange: #be6c49;
+}
+
+@theme {
+  --radius-card: 0.75rem;
+  --radius-box: 0.5rem;
+  --radius-side: 1rem;
+  --breakpoint-tablet: 48rem;
+  --breakpoint-desktop: 75rem;
+  --breakpoint-wide: 88rem;
+  --grid-template-columns-overview: minmax(0, 608fr) minmax(0, 428fr);
+  --grid-template-columns-budgets: minmax(0, 428fr) minmax(0, 608fr);
+  --grid-template-columns-bills: minmax(0, 337fr) minmax(0, 699fr);
+  --grid-template-columns-row: 17rem 5rem 5.5rem 1fr;
+  --grid-template-columns-row-wide: minmax(0, 428fr) 7.5rem 7.5rem minmax(0, 200fr);
+  --grid-template-columns-bill: minmax(0, 1fr) 7.5rem 6.25rem;
+  --grid-template-columns-bill-wide: minmax(0, 319fr) 7.5rem minmax(0, 100fr);
+  --grid-template-columns-phone: minmax(0, 1fr) auto;
+}
+
+/* The design system's text presets. */
+@utility type-1 {
+  font: 700 2rem/2.4rem var(--font-sans);
+}
+@utility type-2 {
+  font: 700 1.25rem/1.5rem var(--font-sans);
+}
+@utility type-3 {
+  font: 700 1rem/1.5rem var(--font-sans);
+}
+@utility type-4 {
+  font: 400 0.875rem/1.3125rem var(--font-sans);
+}
+@utility type-4-bold {
+  font: 700 0.875rem/1.3125rem var(--font-sans);
+}
+@utility type-5 {
+  font: 400 0.75rem/1.125rem var(--font-sans);
+}
+@utility type-5-bold {
+  font: 700 0.75rem/1.125rem var(--font-sans);
+}
+/* The kit's sign-in pages ask for this one. */
+@utility type-panel-title {
+  font: 700 2rem/2.4rem var(--font-sans);
+}
+@utility type-body {
+  font: 400 0.875rem/1.3125rem var(--font-sans);
+}
+
+/* The ring of budgets: a paler band inside, and the page's white in the middle. */
+@utility donut {
+  border-radius: 9999px;
+  mask: radial-gradient(closest-side, transparent 67.3%, black 67.8%);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, rgb(255 255 255 / 0.25) 78.1%, transparent 78.5%);
+  }
+}
+
+/* A bar that grows into its new length when the numbers change. */
+@utility fill-bar {
+  transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* Text runs in its own direction ("Urban Services Hub" in the Arabic app too), from the page's side of the box. */
+@utility own-direction {
+  unicode-bidi: plaintext;
+
+  [dir='rtl'] & {
+    text-align: right;
+  }
+}
+
+/* The sign-in pages' kit fields and buttons, sized and shaped like this app's. */
+@utility auth-look {
+  input {
+    font: 400 0.875rem/1.3125rem var(--font-sans);
+  }
+  input,
+  [data-slot='input'] {
+    min-height: 2.8125rem;
+    border-radius: 0.5rem;
+    border-color: var(--border-strong);
+  }
+  label {
+    font: 700 0.75rem/1.125rem var(--font-sans);
+    color: var(--fg-muted);
+  }
+  button[type='submit'] {
+    font: 700 0.875rem/1.3125rem var(--font-sans);
+    height: 3.3125rem;
+    border-radius: 0.5rem;
+  }
+}
