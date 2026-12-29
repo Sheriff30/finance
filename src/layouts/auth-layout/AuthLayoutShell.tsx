@@ -62,6 +62,10 @@ export function AuthLayoutShell({ children, redirectTo }: AuthLayoutShellProps):
             </Conditional>
           </div>
         </div>
+
+        <p lang="en" dir="ltr" className="text-fg-muted text-center text-sm">
+          Made with love by Sherif Fouad
+        </p>
       </main>
     </>
   );
