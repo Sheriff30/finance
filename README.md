@@ -2,7 +2,7 @@
 
 A personal finance app: transactions, budgets, savings pots and monthly bills, all adding up to one balance. In English and Arabic.
 
-**Live:** https://LIVE
+**Live:** https://finance-teal-nine.vercel.app
 
 ## What it does
 
